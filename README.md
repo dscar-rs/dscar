@@ -14,6 +14,35 @@
 
 dscar (pronounced `/ˈdɪsk.ɑːr/`, like "disk-ar") is a set of resources for [Microsoft DSC v3](https://learn.microsoft.com/powershell/dsc/overview), each a self-contained binary that drives one tool or platform.
 
+## Resources
+
+### [dscar-fs](crates/fs/README.md)
+
+| Resource                                                         | Manages                                      |
+| :--------------------------------------------------------------- | :------------------------------------------- |
+| [`Dscar.FileSystem/FilePurge`](crates/fs/docs/file-purge.md)     | A directory free of files with one extension |
+| [`Dscar.FileSystem/Symlink`](crates/fs/docs/symlink.md)          | One link pointing at a target                |
+| [`Dscar.FileSystem/SymlinkList`](crates/fs/docs/symlink-list.md) | A directory of links into a source           |
+
+## Instance schemas
+
+Each resource's manifest embeds the JSON schema of its instance, describing its properties and what `get` and `test` report. `dsc resource schema --resource <type>` prints it.
+
+## Installing
+
+### Via release archive
+
+Each binary releases on its own, as `dscar-<name>@<version>`, with an archive per target: `dscar-<name>-<version>-<target>.tar.gz` (`.zip` on Windows), holding the binary and the `dscar-<name>.dsc.manifests.json` file dsc discovers its types by. Extract both into a directory on the `PATH` dsc searches. dsc reads a `.dsc.manifests.json` file from 3.2 on.
+
+### Via cargo
+
+`cargo install` builds the binaries without the manifest file, so write the one `dscar-<name>-manifest` prints next to the binary:
+
+```sh
+cargo install --git https://github.com/dscar-rs/dscar dscar-<name>
+dscar-<name>-manifest > "$(dirname "$(command -v dscar-<name>)")/dscar-<name>.dsc.manifests.json"
+```
+
 ## License
 
 [MIT](LICENSE). The wordmark is set in [Inter](https://rsms.me/inter/), under the SIL Open Font License.

@@ -159,6 +159,35 @@
       ],
       "dependsOn": []
     },
+    "dscar-crates#pack:binaries": {
+      "cache": true,
+      "command": [
+        "pnpm",
+        "exec",
+        "gtb",
+        "task",
+        "pack:binaries"
+      ],
+      "dependsOn": [],
+      "env": [
+        "CARGO_BUILD_*",
+        "CARGO_ENCODED_RUSTFLAGS",
+        "CARGO_PROFILE_*",
+        "CARGO_TARGET_*",
+        "RUSTC",
+        "RUSTC_WRAPPER",
+        "RUSTDOCFLAGS",
+        "RUSTFLAGS",
+        "RUSTUP_TOOLCHAIN"
+      ],
+      "outputs": [
+        "dist/packages/binaries/**"
+      ],
+      "passThroughEnv": [
+        "CARGO_HOME",
+        "RUSTUP_HOME"
+      ]
+    },
     "dscar-crates#test": {
       "cache": true,
       "command": [
@@ -170,6 +199,42 @@
       ],
       "outputs": [
         "dist/coverage/cargo/**"
+      ]
+    },
+    "dscar-fs#build": {
+      "cache": true,
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--package=dscar-fs"
+      ],
+      "dependsOn": [
+        "check",
+        "pack"
+      ],
+      "outputs": [
+        "$TURBO_ROOT$/dist/target/release/dscar-fs",
+        "$TURBO_ROOT$/dist/target/release/dscar-fs.exe",
+        "$TURBO_ROOT$/dist/target/release/dscar-fs-manifest",
+        "$TURBO_ROOT$/dist/target/release/dscar-fs-manifest.exe"
+      ]
+    },
+    "dscar-fs#lint": {
+      "cache": true,
+      "command": [
+        "cargo",
+        "clippy",
+        "--package=dscar-fs",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "dependsOn": [
+        "lint:eslint"
       ]
     },
     "dscar-resource#lint": {

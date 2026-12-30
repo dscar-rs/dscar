@@ -1,0 +1,35 @@
+[package]
+name = "dscar-fs"
+version = "0.0.0"
+description = "DSC resources for symbolic links and files on disk"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+readme = "README.md"
+repository.workspace = true
+rust-version.workspace = true
+
+# The archive ships the manifest dscar-fs-manifest prints rather than the
+# binary itself, which only someone installing without the archive needs.
+[package.metadata.gtb.binaries]
+bins = ["dscar-fs"]
+
+[[package.metadata.gtb.binaries.generate]]
+artifacts = ["dscar-fs.dsc.manifests.json"]
+build = ["dscar-fs-manifest"]
+
+[dependencies]
+dscar-resource.workspace = true
+dscar-symlink.workspace = true
+schemars.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+dscar-resource = { workspace = true, features = ["testing"] }
+gtbuchanan-test-utils.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

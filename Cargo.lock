@@ -141,6 +141,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "dscar-fs"
+version = "0.0.0"
+dependencies = [
+ "dscar-resource",
+ "dscar-symlink",
+ "gtbuchanan-test-utils",
+ "schemars",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror",
+]
+
+[[package]]
 name = "dscar-resource"
 version = "0.0.0"
 dependencies = [
