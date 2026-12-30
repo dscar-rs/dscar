@@ -1,0 +1,24 @@
+allowBuilds:
+  unrs-resolver: false
+
+catalog:
+  '@changesets/cli': 3.2.0
+  '@gtbuchanan/cli': 4.5.1
+  turbo: 2.11.17
+
+engineStrict: true
+
+hoist: false
+
+lockfileIncludeTarballUrl: false
+
+# 4320 minutes = 3 days, matching the shared Renovate preset's quarantine.
+minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  - '@gtbuchanan/*'
+
+permissions:
+  '@gtbuchanan/cli':
+    skills: true
+
+strictPeerDependencies: true

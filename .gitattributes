@@ -1,0 +1,5 @@
+* text=auto eol=lf
+.config/mise/locks/** linguist-generated
+Cargo.lock linguist-generated
+mise.lock linguist-generated
+pnpm-lock.yaml linguist-generated

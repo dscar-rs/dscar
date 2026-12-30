@@ -1,0 +1,9 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "agentGuidance": false,
+  "globalDependencies": [
+    ".config/mise.lock",
+    ".config/mise.toml"
+  ],
+  "tasks": {}
+}

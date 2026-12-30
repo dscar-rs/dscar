@@ -1,0 +1,51 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "customManagers": [
+    /*
+     * Renovate's mise manager reads only the first rust entry in
+     * .config/mise.toml, so this matches the Windows one, whose version
+     * carries the x86_64-pc-windows-gnullvm host triple, for the rust group
+     * to move with it.
+     */
+    {
+      "customType": "regex",
+      "datasourceTemplate": "rust-version",
+      "depNameTemplate": "rust",
+      "description": "Track the Windows rust pin",
+      "managerFilePatterns": [
+        "/^\\.config/mise\\.toml$/"
+      ],
+      "matchStrings": [
+        "version = \"(?<currentValue>\\d+\\.\\d+\\.\\d+)-x86_64-pc-windows-gnullvm\""
+      ]
+    }
+  ],
+  "extends": [
+    "github>gtbuchanan/tooling"
+  ],
+  "packageRules": [
+    /*
+     * DSC is pinned at the oldest release dscar supports, so CI tests
+     * against that floor. Raising it raises the floor, a decision rather
+     * than an update.
+     */
+    {
+      "description": "Hold DSC at the supported floor",
+      "enabled": false,
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "PowerShell/DSC"
+      ]
+    },
+    // One PR moves both pins, so a bump never leaves Windows on the old release.
+    {
+      "description": "Group the rust pins",
+      "groupName": "rust",
+      "matchDepNames": [
+        "rust"
+      ]
+    }
+  ]
+}

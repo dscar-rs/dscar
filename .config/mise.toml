@@ -1,0 +1,47 @@
+# The tools that build, lint and test dscar, pinned for local work and CI
+# alike. `gtb sync` generates the rest in mise/conf.d/gtb.toml beside this
+# file.
+
+[tools]
+# The full backend rather than the `arbitre` registry name, which mise only
+# resolves from releases newer than the one CI's mise-setup pins.
+"github:jdx/arbitre" = "3.3.0"
+# The C toolchain the crates link with on Windows, in place of Visual Studio's
+# MSVC: the x86_64-pc-windows-gnullvm Rust host calls its clang to link and
+# its llvm-dlltool for raw-dylib imports. The binaries it links import only
+# Windows' own DLLs and the UCRT, so nothing needs it once they're built.
+"github:mstorsjo/llvm-mingw" = { os = ["windows"], version = "20261215" }
+# The oldest DSC dscar supports, so CI tests against the floor. Raising it
+# raises the floor, which is why renovate.json leaves it alone.
+"github:PowerShell/DSC" = "3.3.0"
+# gtb's test:cargo measures the crates' coverage with it.
+"github:taiki-e/cargo-llvm-cov" = "0.9.4"
+hk = "2.18.0"
+node = "26.15.1"
+# Exempt transitive `@yarnpkg/libzip@3.2.2` from aube's no-downgrade policy.
+# 3.2.0 was published by CI with SLSA provenance; 3.2.2 by the lead maintainer
+# by hand without it, from the same repository and publisher identity. Pinned
+# to the exact version so the exemption expires once another one resolves.
+"npm:renovate" = { trust_policy_excludes = [
+  "@yarnpkg/libzip@3.2.2",
+], version = "45.60.6" }
+# Duplicates `packageManager` in package.json, which turbo requires. Renovate
+# groups both bumps into one PR.
+pnpm = "12.31.0"
+# Termux builds with its own `rust` package instead, which a device's global
+# mise config selects. cargo-llvm-cov reads coverage with llvm-tools-preview,
+# which only a rustup-managed toolchain can add.
+#
+# On Windows the toolchain is the x86_64-pc-windows-gnullvm host, which links
+# with llvm-mingw above rather than Visual Studio's MSVC. Build scripts compile
+# for the host, which is why the host and not only the target changes. Both
+# entries move together.
+rust = [
+  { components = "clippy,llvm-tools-preview,rustfmt", os = [
+    "linux",
+    "macos",
+  ], profile = "minimal", version = "1.101.0" },
+  { components = "clippy,llvm-tools-preview,rustfmt", os = [
+    "windows",
+  ], profile = "minimal", version = "1.101.0-x86_64-pc-windows-gnullvm" },
+]

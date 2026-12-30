@@ -1,0 +1,6 @@
+.agents/skills/
+.claude/skills/
+.claude/worktrees/
+.turbo/
+dist/
+node_modules/

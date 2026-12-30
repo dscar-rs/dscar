@@ -1,0 +1,25 @@
+{
+  "name": "dscar-root",
+  "private": true,
+  "homepage": "https://github.com/dscar-rs/dscar",
+  "bugs": "https://github.com/dscar-rs/dscar/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dscar-rs/dscar.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@changesets/cli": "catalog:",
+    "@gtbuchanan/cli": "catalog:",
+    "turbo": "catalog:"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=11.0.0"
+  },
+  "scripts": {
+    "verify": "gtb verify"
+  }
+}
