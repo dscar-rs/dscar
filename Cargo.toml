@@ -1,0 +1,35 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+# Nothing reaches crates.io yet. The first crate published there is the one
+# named `dscar`, which claims the namespace RFC 3243 would hand its owners.
+publish = false
+repository = "https://github.com/dscar-rs/dscar"
+# Termux's `rust` package builds the crates there, and lags upstream.
+rust-version = "1.100"
+
+[workspace.dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+gtbuchanan-test-utils = "0.1.0"
+insta = { version = "1.49.0", features = ["json", "redactions"] }
+schemars = "1.2.3"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.27"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+# Names the workspace package in turbo's graph, beside the pnpm root.
+[workspace.metadata]
+name = "dscar-crates"
+
+# Release binaries ship in archives, and the default strips only debug info.
+# Backtraces from them already lack file and line, so the symbols left would
+# name functions in a panic and little else.
+[profile.release]
+strip = "symbols"
