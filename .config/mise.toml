@@ -2,6 +2,10 @@
 # alike. `gtb sync` generates the rest in mise/conf.d/gtb.toml beside this
 # file.
 
+[tasks.bootstrap]
+description = "Install the pnpm root that holds the build tooling"
+run = "pnpm install --frozen-lockfile"
+
 [tools]
 # The full backend rather than the `arbitre` registry name, which mise only
 # resolves from releases newer than the one CI's mise-setup pins.

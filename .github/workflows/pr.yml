@@ -1,0 +1,44 @@
+---
+# A push supersedes the PR's earlier runs. The group needs its own `-caller`
+# part: inside a called workflow `github.workflow` is still this workflow's
+# name, so a group a reusable builds from it would otherwise match this one.
+concurrency:
+  cancel-in-progress: true
+  group: ${{ github.workflow }}-caller-${{ github.event.pull_request.number }}
+
+jobs:
+  changeset:
+    name: Changeset
+    uses: gtbuchanan/tooling/.github/workflows/changeset-check.yml@1359b75e3f12f7816a05ce3e8c78229e5afbdfa8 # v3.4.0
+
+  ci:
+    name: CI
+    permissions:
+      contents: read
+      id-token: write # Codecov Upload authenticates with OIDC
+    uses: gtbuchanan/tooling/.github/workflows/ci.yml@1359b75e3f12f7816a05ce3e8c78229e5afbdfa8 # v3.4.0
+    # Keep in step with release.yml's: each leg builds the binaries its
+    # target ships, and the release attaches the ones main's run built.
+    with:
+      os: '["macos-26", "ubuntu-26.04", "windows-2025"]'
+      run-e2e: false # nothing publishes a tarball to test
+      termux: true # aarch64-linux-android, built in a Termux userland
+
+  dependencies:
+    name: Dependencies
+    permissions:
+      contents: read
+      pull-requests: write # Dependency Review posts a PR comment
+    uses: gtbuchanan/tooling/.github/workflows/dependency-review.yml@1359b75e3f12f7816a05ce3e8c78229e5afbdfa8 # v3.4.0
+
+  pre-commit:
+    name: Pre-Commit
+    uses: gtbuchanan/tooling/.github/workflows/pre-commit.yml@1359b75e3f12f7816a05ce3e8c78229e5afbdfa8 # v3.4.0
+    with:
+      use-pnpm: true # the gtb-verify step runs `pnpm exec gtb`
+name: PR
+
+on: pull_request # every base, so a stacked pull request gets checks too
+
+permissions:
+  contents: read

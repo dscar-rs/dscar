@@ -1,0 +1,7 @@
+---
+rules:
+  secrets-outside-env:
+    allow:
+      # A secret of the release environment only. The caller still has to pass
+      # it by name, or CD's job in that environment receives an empty value.
+      - APP_PRIVATE_KEY

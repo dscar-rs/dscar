@@ -1,0 +1,39 @@
+---
+# Runs queue rather than cancel, so CD never stops mid-release.
+concurrency:
+  cancel-in-progress: false
+  group: ${{ github.workflow }}-caller-${{ github.ref }}
+
+jobs:
+  cd:
+    name: CD
+    needs: ci
+    permissions:
+      contents: read # checkout; every write goes through the App token
+      id-token: write # crates.io trusted publishing (OIDC)
+    secrets:
+      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }} # resolved from the release environment
+    uses: gtbuchanan/tooling/.github/workflows/cd.yml@1359b75e3f12f7816a05ce3e8c78229e5afbdfa8 # v3.4.0
+
+  ci:
+    name: CI
+    permissions:
+      contents: read
+      id-token: write # Codecov Upload authenticates with OIDC
+    uses: gtbuchanan/tooling/.github/workflows/ci.yml@1359b75e3f12f7816a05ce3e8c78229e5afbdfa8 # v3.4.0
+    # Keep in step with pr.yml's
+    with:
+      os: '["macos-26", "ubuntu-26.04", "windows-2025"]'
+      run-e2e: false
+      termux: true
+
+name: Release
+
+# Pre-commit is absent because its hooks diff against a base ref a push to
+# main has none of.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
