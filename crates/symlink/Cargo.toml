@@ -1,0 +1,19 @@
+[package]
+name = "dscar-symlink"
+version = "0.0.0"
+description = "Symbolic links written without the path ever going missing"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+readme = "README.md"
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

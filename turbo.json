@@ -188,6 +188,22 @@
         "lint:eslint"
       ]
     },
+    "dscar-symlink#lint": {
+      "cache": true,
+      "command": [
+        "cargo",
+        "clippy",
+        "--package=dscar-symlink",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "dependsOn": [
+        "lint:eslint"
+      ]
+    },
     "lint": {
       "cache": true,
       "dependsOn": [

@@ -154,6 +154,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "dscar-symlink"
+version = "0.0.0"
+dependencies = [
+ "tempfile",
+ "thiserror",
+]
+
+[[package]]
 name = "dyn-clone"
 version = "1.0.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
