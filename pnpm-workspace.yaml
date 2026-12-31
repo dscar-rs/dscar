@@ -4,6 +4,10 @@ allowBuilds:
 catalog:
   '@changesets/cli': 3.2.0
   '@gtbuchanan/cli': 4.5.1
+  '@gtbuchanan/eslint-config': 0.9.0
+  '@gtbuchanan/tsconfig': 0.2.0
+  '@types/node': 26.6.12
+  eslint: 10.17.0
   turbo: 2.11.17
 
 engineStrict: true
@@ -17,8 +21,17 @@ minimumReleaseAge: 4320
 minimumReleaseAgeExclude:
   - '@gtbuchanan/*'
 
+overrides:
+  # oxfmt 0.35 pins tinypool 2.1.0, which has two prototype-pollution RCEs
+  # (fixed in 2.1.2), and eslint-plugin-format, which @gtbuchanan/eslint-config
+  # lints with, still pins oxfmt ^0.35.0. Remove once it moves to an oxfmt
+  # requiring a fixed tinypool.
+  oxfmt>tinypool: ^2.1.2
+
 permissions:
   '@gtbuchanan/cli':
+    skills: true
+  '@gtbuchanan/eslint-config':
     skills: true
 
 strictPeerDependencies: true

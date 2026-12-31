@@ -1,9 +1,12 @@
+<!-- eslint-disable markdown/no-html -- GitHub swaps a logo for dark mode only through a picture element, which Markdown has no syntax for -->
+<!-- markdownlint-disable-next-line MD041 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/dscar-lockup-dark.svg">
     <img alt="dscar" src="assets/dscar-lockup.svg" width="373">
   </picture>
 </p>
+<!-- eslint-enable markdown/no-html -->
 
 # dscar
 

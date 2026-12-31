@@ -9,17 +9,23 @@
   },
   "license": "MIT",
   "type": "module",
+  "scripts": {
+    "lint:eslint": "gtb task lint:eslint",
+    "typecheck:ts": "gtb task typecheck:ts",
+    "verify": "gtb verify"
+  },
   "devDependencies": {
     "@changesets/cli": "catalog:",
     "@gtbuchanan/cli": "catalog:",
+    "@gtbuchanan/eslint-config": "catalog:",
+    "@gtbuchanan/tsconfig": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
     "turbo": "catalog:"
   },
   "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=24.0.0",
     "pnpm": ">=11.0.0"
-  },
-  "scripts": {
-    "verify": "gtb verify"
   }
 }

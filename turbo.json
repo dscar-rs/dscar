@@ -10,6 +10,84 @@
     ".config/mise.toml"
   ],
   "tasks": {
+    "//#build": {
+      "dependsOn": [
+        "//#check"
+      ]
+    },
+    "//#build:ci": {
+      "dependsOn": [
+        "//#check"
+      ]
+    },
+    "//#check": {
+      "cache": true,
+      "dependsOn": [
+        "//#typecheck",
+        "//#lint"
+      ]
+    },
+    "//#lint": {
+      "cache": true,
+      "dependsOn": [
+        "//#lint:eslint"
+      ]
+    },
+    "//#lint:eslint": {
+      "dependsOn": [
+        "//#typecheck:ts",
+        "//#transit"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$"
+      ],
+      "outputs": [
+        "dist/.eslintcache",
+        "dist/findings/eslint.sarif"
+      ]
+    },
+    "//#transit": {
+      "dependsOn": [
+        "^transit"
+      ]
+    },
+    "//#typecheck": {
+      "dependsOn": [
+        "//#typecheck:ts"
+      ]
+    },
+    "//#typecheck:ts": {
+      "dependsOn": [
+        "//#transit"
+      ],
+      "inputs": [
+        "tsconfig.base.json",
+        "bin/**",
+        "scripts/**",
+        "src/**",
+        "test/**",
+        "e2e/**",
+        "*.cjs",
+        "*.cts",
+        "*.js",
+        "*.jsx",
+        "*.mjs",
+        "*.mts",
+        "*.ts",
+        "*.tsx",
+        ".*.cjs",
+        ".*.cts",
+        ".*.js",
+        ".*.jsx",
+        ".*.mjs",
+        ".*.mts",
+        ".*.ts",
+        ".*.tsx",
+        "tsconfig.json",
+        "tsconfig.*.json"
+      ],
+      "outputs": []
+    },
     "build": {
       "dependsOn": [
         "check",
@@ -25,6 +103,7 @@
     "check": {
       "cache": true,
       "dependsOn": [
+        "typecheck",
         "lint",
         "test"
       ]
@@ -104,10 +183,36 @@
         "--",
         "-D",
         "warnings"
+      ],
+      "dependsOn": [
+        "lint:eslint"
       ]
     },
     "lint": {
-      "cache": true
+      "cache": true,
+      "dependsOn": [
+        "lint:eslint"
+      ]
+    },
+    "lint:eslint": {
+      "dependsOn": [
+        "typecheck:ts",
+        "transit"
+      ],
+      "inputs": [
+        "$TURBO_ROOT$/eslint.config.*",
+        "bin/**",
+        "src/**",
+        "test/**",
+        "e2e/**",
+        "scripts/**",
+        "skills/**",
+        "eslint.config.*"
+      ],
+      "outputs": [
+        "dist/.eslintcache",
+        "dist/findings/eslint.sarif"
+      ]
     },
     "pack": {
       "dependsOn": [
@@ -123,6 +228,48 @@
     },
     "test": {
       "cache": true
+    },
+    "transit": {
+      "dependsOn": [
+        "^transit"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "typecheck:ts"
+      ]
+    },
+    "typecheck:ts": {
+      "dependsOn": [
+        "transit"
+      ],
+      "inputs": [
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "bin/**",
+        "scripts/**",
+        "src/**",
+        "test/**",
+        "e2e/**",
+        "*.cjs",
+        "*.cts",
+        "*.js",
+        "*.jsx",
+        "*.mjs",
+        "*.mts",
+        "*.ts",
+        "*.tsx",
+        ".*.cjs",
+        ".*.cts",
+        ".*.js",
+        ".*.jsx",
+        ".*.mjs",
+        ".*.mts",
+        ".*.ts",
+        ".*.tsx",
+        "tsconfig.json",
+        "tsconfig.*.json"
+      ],
+      "outputs": []
     }
   }
 }
