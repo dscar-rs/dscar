@@ -1,0 +1,43 @@
+[package]
+name = "dscar-font"
+version = "0.0.0"
+description = "A DSC resource that makes a directory's font files available to the OS"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+readme = "README.md"
+repository.workspace = true
+rust-version.workspace = true
+
+# The archive ships the manifest dscar-font-manifest prints rather than the
+# binary itself, which only someone installing without the archive needs.
+[package.metadata.gtb.binaries]
+bins = ["dscar-font"]
+
+[[package.metadata.gtb.binaries.generate]]
+artifacts = ["dscar-font.dsc.resource.json"]
+build = ["dscar-font-manifest"]
+
+[dependencies]
+dscar-resource.workspace = true
+dscar-symlink.workspace = true
+schemars.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[target."cfg(windows)".dependencies]
+windows-sys = { workspace = true, features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_UI_WindowsAndMessaging"
+] }
+winreg.workspace = true
+
+[dev-dependencies]
+dscar-resource = { workspace = true, features = ["testing"] }
+gtbuchanan-test-utils.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

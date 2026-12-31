@@ -16,6 +16,12 @@ dscar (pronounced `/ˈdɪsk.ɑːr/`, like "disk-ar") is a set of resources for [
 
 ## Resources
 
+### [dscar-font](crates/font/README.md)
+
+| Resource                                 | Manages                                  |
+| :--------------------------------------- | :--------------------------------------- |
+| [`Dscar/Font`](crates/font/docs/font.md) | A directory's fonts, available to the OS |
+
 ### [dscar-fs](crates/fs/README.md)
 
 | Resource                                                         | Manages                                      |

@@ -201,6 +201,42 @@
         "dist/coverage/cargo/**"
       ]
     },
+    "dscar-font#build": {
+      "cache": true,
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--package=dscar-font"
+      ],
+      "dependsOn": [
+        "check",
+        "pack"
+      ],
+      "outputs": [
+        "$TURBO_ROOT$/dist/target/release/dscar-font",
+        "$TURBO_ROOT$/dist/target/release/dscar-font.exe",
+        "$TURBO_ROOT$/dist/target/release/dscar-font-manifest",
+        "$TURBO_ROOT$/dist/target/release/dscar-font-manifest.exe"
+      ]
+    },
+    "dscar-font#lint": {
+      "cache": true,
+      "command": [
+        "cargo",
+        "clippy",
+        "--package=dscar-font",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "dependsOn": [
+        "lint:eslint"
+      ]
+    },
     "dscar-fs#build": {
       "cache": true,
       "command": [

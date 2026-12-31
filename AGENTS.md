@@ -30,7 +30,7 @@ touches each of these:
   behavior.
 - `crates/<name>/README.md`: the binary. Each of its types with the subcommand
   that runs it, linked to its page.
-- `README.md`: the index across binaries. A heading per crate, linked to its
-  README, over a row per type, linked to its page with what it manages. A
-  fact true of every resource, such as installing or the instance schema, has
-  its section here, so a crate or type page adds none of its own.
+- `README.md`: the index across binaries. A heading per crate in name order,
+  linked to its README, over a row per type, linked to its page with what it
+  manages. A fact true of every resource, such as installing or the instance
+  schema, has its section here, so a crate or type page adds none of its own.
