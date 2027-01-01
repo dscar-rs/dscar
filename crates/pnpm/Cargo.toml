@@ -1,6 +1,6 @@
 [package]
 name = "dscar-pnpm"
-version = "0.0.0"
+version = "0.1.0"
 description = "A DSC resource that keeps a list of pnpm global packages installed at pinned versions, or absent"
 edition.workspace = true
 license.workspace = true
