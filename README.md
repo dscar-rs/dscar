@@ -30,6 +30,12 @@ dscar (pronounced `/ˈdɪsk.ɑːr/`, like "disk-ar") is a set of resources for [
 | [`Dscar.FileSystem/Symlink`](crates/fs/docs/symlink.md)          | One link pointing at a target                |
 | [`Dscar.FileSystem/SymlinkList`](crates/fs/docs/symlink-list.md) | A directory of links into a source           |
 
+### [dscar-mise](crates/mise/README.md)
+
+| Resource                                                     | Manages                                           |
+| :----------------------------------------------------------- | :------------------------------------------------ |
+| [`Dscar.Mise/GlobalTools`](crates/mise/docs/global-tools.md) | Every tool the global mise config pins, installed |
+
 ## Instance schemas
 
 Each resource's manifest embeds the JSON schema of its instance, describing its properties and what `get` and `test` report. `dsc resource schema --resource <type>` prints it.

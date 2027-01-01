@@ -273,6 +273,42 @@
         "lint:eslint"
       ]
     },
+    "dscar-mise#build": {
+      "cache": true,
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--package=dscar-mise"
+      ],
+      "dependsOn": [
+        "check",
+        "pack"
+      ],
+      "outputs": [
+        "$TURBO_ROOT$/dist/target/release/dscar-mise",
+        "$TURBO_ROOT$/dist/target/release/dscar-mise.exe",
+        "$TURBO_ROOT$/dist/target/release/dscar-mise-manifest",
+        "$TURBO_ROOT$/dist/target/release/dscar-mise-manifest.exe"
+      ]
+    },
+    "dscar-mise#lint": {
+      "cache": true,
+      "command": [
+        "cargo",
+        "clippy",
+        "--package=dscar-mise",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "dependsOn": [
+        "lint:eslint"
+      ]
+    },
     "dscar-resource#lint": {
       "cache": true,
       "command": [

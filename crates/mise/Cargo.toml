@@ -1,0 +1,33 @@
+[package]
+name = "dscar-mise"
+version = "0.0.0"
+description = "A DSC resource that keeps every tool the global mise config pins installed"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+readme = "README.md"
+repository.workspace = true
+rust-version.workspace = true
+
+# The archive ships the manifest dscar-mise-manifest prints rather than the
+# binary itself, which only someone installing without the archive needs.
+[package.metadata.gtb.binaries]
+bins = ["dscar-mise"]
+
+[[package.metadata.gtb.binaries.generate]]
+artifacts = ["dscar-mise.dsc.resource.json"]
+build = ["dscar-mise-manifest"]
+
+[dependencies]
+dscar-resource.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+dscar-resource = { workspace = true, features = ["testing"] }
+gtbuchanan-test-utils.workspace = true
+
+[lints]
+workspace = true

@@ -171,6 +171,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "dscar-mise"
+version = "0.0.0"
+dependencies = [
+ "dscar-resource",
+ "gtbuchanan-test-utils",
+ "schemars",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
 name = "dscar-resource"
 version = "0.0.0"
 dependencies = [
