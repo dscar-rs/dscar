@@ -36,6 +36,12 @@ dscar (pronounced `/ˈdɪsk.ɑːr/`, like "disk-ar") is a set of resources for [
 | :----------------------------------------------------------- | :------------------------------------------------ |
 | [`Dscar.Mise/GlobalTools`](crates/mise/docs/global-tools.md) | Every tool the global mise config pins, installed |
 
+### [dscar-pnpm](crates/pnpm/README.md)
+
+| Resource                                                                  | Manages                                               |
+| :------------------------------------------------------------------------ | :---------------------------------------------------- |
+| [`Dscar.Pnpm/GlobalPackageList`](crates/pnpm/docs/global-package-list.md) | A list of pnpm global packages, each pinned or absent |
+
 ## Instance schemas
 
 Each resource's manifest embeds the JSON schema of its instance, describing its properties and what `get` and `test` report. `dsc resource schema --resource <type>` prints it.

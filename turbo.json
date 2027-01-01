@@ -309,6 +309,42 @@
         "lint:eslint"
       ]
     },
+    "dscar-pnpm#build": {
+      "cache": true,
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--package=dscar-pnpm"
+      ],
+      "dependsOn": [
+        "check",
+        "pack"
+      ],
+      "outputs": [
+        "$TURBO_ROOT$/dist/target/release/dscar-pnpm",
+        "$TURBO_ROOT$/dist/target/release/dscar-pnpm.exe",
+        "$TURBO_ROOT$/dist/target/release/dscar-pnpm-manifest",
+        "$TURBO_ROOT$/dist/target/release/dscar-pnpm-manifest.exe"
+      ]
+    },
+    "dscar-pnpm#lint": {
+      "cache": true,
+      "command": [
+        "cargo",
+        "clippy",
+        "--package=dscar-pnpm",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "dependsOn": [
+        "lint:eslint"
+      ]
+    },
     "dscar-resource#lint": {
       "cache": true,
       "command": [
