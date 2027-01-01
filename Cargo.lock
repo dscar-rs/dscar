@@ -141,6 +141,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "dscar-claude-code"
+version = "0.0.0"
+dependencies = [
+ "dscar-resource",
+ "gtbuchanan-test-utils",
+ "schemars",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "which",
+]
+
+[[package]]
 name = "dscar-font"
 version = "0.1.0"
 dependencies = [

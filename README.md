@@ -16,6 +16,14 @@ dscar (pronounced `/ˈdɪsk.ɑːr/`, like "disk-ar") is a set of resources for [
 
 ## Resources
 
+### [dscar-claude-code](crates/claude-code/README.md)
+
+| Resource                                                                 | Manages                                                          |
+| :----------------------------------------------------------------------- | :--------------------------------------------------------------- |
+| [`Dscar.ClaudeCode/Marketplace`](crates/claude-code/docs/marketplace.md) | A Claude Code plugin marketplace, added from GitHub or removed   |
+| [`Dscar.ClaudeCode/McpServer`](crates/claude-code/docs/mcp-server.md)    | A Claude Code MCP server, registered as declared or unregistered |
+| [`Dscar.ClaudeCode/Plugin`](crates/claude-code/docs/plugin.md)           | A Claude Code plugin, installed or uninstalled                   |
+
 ### [dscar-font](crates/font/README.md)
 
 | Resource                                 | Manages                                  |

@@ -120,6 +120,42 @@
         "test"
       ]
     },
+    "dscar-claude-code#build": {
+      "cache": true,
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--package=dscar-claude-code"
+      ],
+      "dependsOn": [
+        "check",
+        "pack"
+      ],
+      "outputs": [
+        "$TURBO_ROOT$/dist/target/release/dscar-claude-code",
+        "$TURBO_ROOT$/dist/target/release/dscar-claude-code.exe",
+        "$TURBO_ROOT$/dist/target/release/dscar-claude-code-manifest",
+        "$TURBO_ROOT$/dist/target/release/dscar-claude-code-manifest.exe"
+      ]
+    },
+    "dscar-claude-code#lint": {
+      "cache": true,
+      "command": [
+        "cargo",
+        "clippy",
+        "--package=dscar-claude-code",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "dependsOn": [
+        "lint:eslint"
+      ]
+    },
     "dscar-crates#check": {
       "cache": true,
       "dependsOn": [
