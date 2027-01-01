@@ -28,7 +28,7 @@ node = "26.15.1"
 # to the exact version so the exemption expires once another one resolves.
 "npm:renovate" = { trust_policy_excludes = [
   "@yarnpkg/libzip@3.2.2",
-], version = "45.60.6" }
+], version = "45.61.0" }
 # Duplicates `packageManager` in package.json, which turbo requires. Renovate
 # groups both bumps into one PR.
 pnpm = "12.31.0"
