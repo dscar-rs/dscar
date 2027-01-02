@@ -10,6 +10,7 @@ crates/<name>/   — One crate per directory, named dscar-<name> in its Cargo.to
   README.md      — The crate's page for its users
   docs/<type>.md — A resource crate's page per type, in kebab case
 .changeset/      — Pending releases; its README.md says when and how to write one
+docs/            — Pages for facts true of every resource, linked from README.md
 .config/         — Tool config the tools look for under .config/
 CONTRIBUTING.md  — Setup, the mise tasks, and the hooks
 ```
@@ -33,4 +34,5 @@ touches each of these:
 - `README.md`: the index across binaries. A heading per crate in name order,
   linked to its README, over a row per type, linked to its page with what it
   manages. A fact true of every resource, such as installing or the instance
-  schema, has its section here, so a crate or type page adds none of its own.
+  schema, has its section here, or a page under `docs/` that the section links
+  to, so a crate or type page adds none of its own.

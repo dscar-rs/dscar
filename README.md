@@ -14,6 +14,14 @@
 
 dscar (pronounced `/ˈdɪsk.ɑːr/`, like "disk-ar") is a set of resources for [Microsoft DSC v3](https://learn.microsoft.com/powershell/dsc/overview), each a self-contained binary that drives one tool or platform.
 
+## Installing
+
+Each binary installs [from its release archive](docs/installing.md#via-release-archive), [via mise](docs/installing.md#via-mise), or [via cargo](docs/installing.md#via-cargo).
+
+## Instance schemas
+
+Each resource's manifest embeds the JSON schema of its instance, describing its properties and what `get` and `test` report. `dsc resource schema --resource <type>` prints it.
+
 ## Resources
 
 ### [dscar-claude-code](crates/claude-code/README.md)
@@ -49,25 +57,6 @@ dscar (pronounced `/ˈdɪsk.ɑːr/`, like "disk-ar") is a set of resources for [
 | Resource                                                                  | Manages                                               |
 | :------------------------------------------------------------------------ | :---------------------------------------------------- |
 | [`Dscar.Pnpm/GlobalPackageList`](crates/pnpm/docs/global-package-list.md) | A list of pnpm global packages, each pinned or absent |
-
-## Instance schemas
-
-Each resource's manifest embeds the JSON schema of its instance, describing its properties and what `get` and `test` report. `dsc resource schema --resource <type>` prints it.
-
-## Installing
-
-### Via release archive
-
-Each binary releases on its own, as `dscar-<name>@<version>`, with an archive per target: `dscar-<name>-<version>-<target>.tar.gz` (`.zip` on Windows), holding the binary and the `dscar-<name>.dsc.manifests.json` file dsc discovers its types by. Extract both into a directory on the `PATH` dsc searches. dsc reads a `.dsc.manifests.json` file from 3.2 on.
-
-### Via cargo
-
-`cargo install` builds the binaries without the manifest file, so write the one `dscar-<name>-manifest` prints next to the binary:
-
-```sh
-cargo install --git https://github.com/dscar-rs/dscar dscar-<name>
-dscar-<name>-manifest > "$(dirname "$(command -v dscar-<name>)")/dscar-<name>.dsc.manifests.json"
-```
 
 ## License
 
