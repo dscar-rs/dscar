@@ -1,6 +1,6 @@
 [package]
 name = "dscar-termux"
-version = "0.0.0"
+version = "0.1.0"
 description = "DSC resources that keep Termux packages installed, .deb packages at their pins, and glibc binaries patched to run"
 edition.workspace = true
 license.workspace = true
