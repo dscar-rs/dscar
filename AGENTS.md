@@ -21,6 +21,15 @@ CONTRIBUTING.md  — Setup, the mise tasks, and the hooks
 `gtb verify` (run by the pre-commit hook and CI) names any that drift. Change
 one by changing what it is generated from, then rerun `gtb sync`.
 
+## Resource type names
+
+A type is `Dscar.<System>/<Component>`, the system being what it manages,
+such as `Dscar.Termux/Deb`, or `Dscar/<Name>` where no one system lies behind
+it, such as `Dscar/Font`. A type whose instance holds several items is
+`<Item>List`, such as `Dscar.Termux/PackageList`: one instance checks all
+its items in one run of the tool behind them, where an instance per item
+would start that tool for each.
+
 ## Resource docs
 
 Each fact about a resource type has one home, so adding or renaming a type
