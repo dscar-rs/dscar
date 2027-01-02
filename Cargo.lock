@@ -231,7 +231,7 @@ dependencies = [
 
 [[package]]
 name = "dscar-termux"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "dscar-resource",
  "elf",
