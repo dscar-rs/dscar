@@ -413,6 +413,42 @@
         "lint:eslint"
       ]
     },
+    "dscar-termux#build": {
+      "cache": true,
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--package=dscar-termux"
+      ],
+      "dependsOn": [
+        "check",
+        "pack"
+      ],
+      "outputs": [
+        "$TURBO_ROOT$/dist/target/release/dscar-termux",
+        "$TURBO_ROOT$/dist/target/release/dscar-termux.exe",
+        "$TURBO_ROOT$/dist/target/release/dscar-termux-manifest",
+        "$TURBO_ROOT$/dist/target/release/dscar-termux-manifest.exe"
+      ]
+    },
+    "dscar-termux#lint": {
+      "cache": true,
+      "command": [
+        "cargo",
+        "clippy",
+        "--package=dscar-termux",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "dependsOn": [
+        "lint:eslint"
+      ]
+    },
     "lint": {
       "cache": true,
       "dependsOn": [

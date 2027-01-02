@@ -58,6 +58,14 @@ Each resource's manifest embeds the JSON schema of its instance, describing its 
 | :------------------------------------------------------------------------ | :---------------------------------------------------- |
 | [`Dscar.Pnpm/GlobalPackageList`](crates/pnpm/docs/global-package-list.md) | A list of pnpm global packages, each pinned or absent |
 
+### [dscar-termux](crates/termux/README.md)
+
+| Resource                                                         | Manages                                                               |
+| :--------------------------------------------------------------- | :-------------------------------------------------------------------- |
+| [`Dscar.Termux/Deb`](crates/termux/docs/deb.md)                  | One Termux package, installed from a local `.deb` at a pinned version |
+| [`Dscar.Termux/GlibcPatch`](crates/termux/docs/glibc-patch.md)   | A glibc binary, patched to load through glibc-runner                  |
+| [`Dscar.Termux/PackageList`](crates/termux/docs/package-list.md) | A list of Termux packages, each installed                             |
+
 ## License
 
 [MIT](LICENSE). The wordmark is set in [Inter](https://rsms.me/inter/), under the SIL Open Font License.

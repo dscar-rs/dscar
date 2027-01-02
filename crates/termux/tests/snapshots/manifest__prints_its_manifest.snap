@@ -1,0 +1,286 @@
+---
+source: crates/termux/tests/manifest.rs
+expression: manifest
+---
+{
+  "resources": [
+    {
+      "$schema": "https://aka.ms/dsc/schemas/v3/bundled/resource/manifest.json",
+      "description": "A list of Termux packages, installed through pkg when any is missing.",
+      "exitCodes": {
+        "0": "Success",
+        "1": "Error"
+      },
+      "get": {
+        "args": [
+          "package-list",
+          "get",
+          {
+            "jsonInputArg": "--input",
+            "mandatory": true
+          }
+        ],
+        "executable": "dscar-termux"
+      },
+      "schema": {
+        "embedded": {
+          "$defs": {
+            "https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/v3/resource/properties/inDesiredState.json": {
+              "$id": "https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/v3/resource/properties/inDesiredState.json",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "description": "Indicates whether the instance is in the desired state. This property is only returned by the `test` method.",
+              "readOnly": true,
+              "title": "Instance is in the Desired State",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "_inDesiredState": {
+              "$ref": "https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/v3/resource/properties/inDesiredState.json"
+            },
+            "missing": {
+              "description": "The packages of the list not installed now, so a set that installs them shows as a change.",
+              "items": {
+                "type": "string"
+              },
+              "readOnly": true,
+              "type": "array"
+            },
+            "packages": {
+              "description": "The packages to keep installed.",
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "packages"
+          ],
+          "title": "PackageList",
+          "type": "object"
+        }
+      },
+      "set": {
+        "args": [
+          "package-list",
+          "set",
+          {
+            "jsonInputArg": "--input",
+            "mandatory": true
+          }
+        ],
+        "executable": "dscar-termux",
+        "handlesExist": false,
+        "implementsPretest": true,
+        "return": "state"
+      },
+      "test": {
+        "args": [
+          "package-list",
+          "test",
+          {
+            "jsonInputArg": "--input",
+            "mandatory": true
+          }
+        ],
+        "executable": "dscar-termux",
+        "return": "state"
+      },
+      "type": "Dscar.Termux/PackageList",
+      "version": "[version]"
+    },
+    {
+      "$schema": "https://aka.ms/dsc/schemas/v3/bundled/resource/manifest.json",
+      "description": "One Termux package, installed from a local .deb through apt-get when another version or none is installed.",
+      "exitCodes": {
+        "0": "Success",
+        "1": "Error"
+      },
+      "get": {
+        "args": [
+          "deb",
+          "get",
+          {
+            "jsonInputArg": "--input",
+            "mandatory": true
+          }
+        ],
+        "executable": "dscar-termux"
+      },
+      "schema": {
+        "embedded": {
+          "$defs": {
+            "https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/v3/resource/properties/inDesiredState.json": {
+              "$id": "https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/v3/resource/properties/inDesiredState.json",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "description": "Indicates whether the instance is in the desired state. This property is only returned by the `test` method.",
+              "readOnly": true,
+              "title": "Instance is in the Desired State",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "_inDesiredState": {
+              "$ref": "https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/v3/resource/properties/inDesiredState.json"
+            },
+            "installed": {
+              "description": "The version installed now, absent when the package isn't, so a set that changes it shows as a change.",
+              "readOnly": true,
+              "type": "string"
+            },
+            "package": {
+              "description": "The package the .deb installs, as dpkg names it.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "path": {
+              "description": "The .deb to install from, as an absolute path.",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "version": {
+              "description": "The version the .deb installs, as dpkg reports it.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "package",
+            "version",
+            "path"
+          ],
+          "title": "Deb",
+          "type": "object"
+        }
+      },
+      "set": {
+        "args": [
+          "deb",
+          "set",
+          {
+            "jsonInputArg": "--input",
+            "mandatory": true
+          }
+        ],
+        "executable": "dscar-termux",
+        "handlesExist": false,
+        "implementsPretest": true,
+        "return": "state"
+      },
+      "test": {
+        "args": [
+          "deb",
+          "test",
+          {
+            "jsonInputArg": "--input",
+            "mandatory": true
+          }
+        ],
+        "executable": "dscar-termux",
+        "return": "state"
+      },
+      "type": "Dscar.Termux/Deb",
+      "version": "[version]"
+    },
+    {
+      "$schema": "https://aka.ms/dsc/schemas/v3/bundled/resource/manifest.json",
+      "description": "One glibc binary, its ELF interpreter pointed at glibc-runner's loader, as grun -c patches it.",
+      "exitCodes": {
+        "0": "Success",
+        "1": "Error"
+      },
+      "get": {
+        "args": [
+          "glibc-patch",
+          "get",
+          {
+            "jsonInputArg": "--input",
+            "mandatory": true
+          }
+        ],
+        "executable": "dscar-termux"
+      },
+      "schema": {
+        "embedded": {
+          "$defs": {
+            "https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/v3/resource/properties/inDesiredState.json": {
+              "$id": "https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/v3/resource/properties/inDesiredState.json",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "description": "Indicates whether the instance is in the desired state. This property is only returned by the `test` method.",
+              "readOnly": true,
+              "title": "Instance is in the Desired State",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false,
+          "properties": {
+            "_inDesiredState": {
+              "$ref": "https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/v3/resource/properties/inDesiredState.json"
+            },
+            "interpreter": {
+              "description": "The interpreter the binary names now, so a set that patches it shows as a change.",
+              "readOnly": true,
+              "type": "string"
+            },
+            "path": {
+              "description": "The binary to patch.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "title": "GlibcPatch",
+          "type": "object"
+        }
+      },
+      "set": {
+        "args": [
+          "glibc-patch",
+          "set",
+          {
+            "jsonInputArg": "--input",
+            "mandatory": true
+          }
+        ],
+        "executable": "dscar-termux",
+        "handlesExist": false,
+        "implementsPretest": true,
+        "return": "state"
+      },
+      "test": {
+        "args": [
+          "glibc-patch",
+          "test",
+          {
+            "jsonInputArg": "--input",
+            "mandatory": true
+          }
+        ],
+        "executable": "dscar-termux",
+        "return": "state"
+      },
+      "type": "Dscar.Termux/GlibcPatch",
+      "version": "[version]"
+    }
+  ]
+}
