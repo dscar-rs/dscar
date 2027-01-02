@@ -1,6 +1,6 @@
 [package]
 name = "dscar-claude-code"
-version = "0.0.0"
+version = "0.1.0"
 description = "DSC resources that keep Claude Code's plugin marketplaces, plugins and MCP servers as declared"
 edition.workspace = true
 license.workspace = true
